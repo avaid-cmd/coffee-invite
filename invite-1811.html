@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fffaf0">
-<title>Маленькая авантюра · обновлено</title>
+<title>Маленькая авантюра · MeDuZa</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
@@ -71,7 +71,7 @@ h1{font-size:clamp(28px,7vw,40px);font-weight:650;letter-spacing:-1px;line-heigh
 <h1 id="title1" tabindex="-1">Найди нашу точку</h1>
 <p class="sub">Пять точек. Одна — наша.</p>
 <div class="map-tools"><button class="primary" id="locate-me" type="button">⌖ Моя локация</button><p id="location-status" role="status" aria-live="polite" hidden></p></div>
-<div class="map-shell"><div id="map" aria-label="Карта центра Нячанга возле Buffet Hải Sản Mr Mộc"></div>
+<div class="map-shell"><div id="map" aria-label="Карта центра Нячанга возле MeDuZa"></div>
 <p class="map-error" id="map-error" hidden role="status">Карта не загрузилась. Проверь интернет и обнови страницу.</p></div>
 <p class="map-hint">Лови точку — двигайся дальше.</p>
 </section>
@@ -100,9 +100,9 @@ h1{font-size:clamp(28px,7vw,40px);font-weight:650;letter-spacing:-1px;line-heigh
 <section class="screen" id="photo" hidden aria-labelledby="title-photo">
 <p class="eyebrow">05 / Ориентир</p>
 <h1 id="title-photo" tabindex="-1">Жду здесь</h1>
-<p class="sub" id="meeting-label">Buffet Hải Sản Nha Trang Mr Mộc · 30 Nguyễn Thiện Thuật</p>
+<p class="sub" id="meeting-label">MeDuZa — Cocktails &amp; Cuisine · 157 Nguyễn Thiện Thuật</p>
 <div class="photo-frame">
-<img class="meeting-photo" id="meeting-photo" alt="Фотография Buffet Hải Sản Mr Mộc" width="1000" height="600" loading="lazy" decoding="async">
+<img class="meeting-photo" id="meeting-photo" alt="Стена с аквариумом в MeDuZa" width="1000" height="600" loading="lazy" decoding="async"><p id="photo-fallback" hidden><a href="https://meduza-nt.com/ru" target="_blank" rel="noopener">Посмотреть интерьер на сайте MeDuZa</a></p>
 </div>
 <button class="primary" type="button" data-next="final">Дальше →</button>
 </section>
@@ -141,16 +141,10 @@ h1{font-size:clamp(28px,7vw,40px);font-weight:650;letter-spacing:-1px;line-heigh
   var map;
   var userLocation;
   var userAccuracy;
-  // Buffet Hải Sản Mr Mộc, 30 Nguyễn Thiện Thuật, opposite 153.
-  var meetingPoint = [12.236945,109.1936897];
+  // MeDuZa — center of the map on meduza-nt.com/visit.
+  var meetingPoint = [12.2368777,109.1940764];
   // Four decoy pins on nearby city blocks, scattered around the restaurant.
-  var coast = [
-    [12.2392,109.1915], // northwest decoy
-    [12.2390,109.1958], // northeast decoy
-    [12.2349,109.1918], // southwest decoy
-    [12.2350,109.1958], // southeast decoy
-    [12.2368,109.1980]  // fifth pin, near Tran Phu promenade
-  ];  var markers = [];
+  var coast = [[12.2392,109.1915],[12.2390,109.1958],[12.2349,109.1918],[12.2350,109.1958],[12.2368,109.1980]];  var markers = [];
   var landPoints = JSON.parse(document.getElementById('land-points').textContent);
 
   function showScreenFromHash() {
@@ -229,10 +223,11 @@ h1{font-size:clamp(28px,7vw,40px);font-weight:650;letter-spacing:-1px;line-heigh
   });
 
   // Unlock at 19:30 in Vietnam (UTC+7), independently of device timezone.
-  var photoURL = 'https://pasgo.vn/Upload/anh-chi-tiet/mr-moc-nha-trang-6-300-4236907273303.webp';
+  var photoURL = 'https://meduza-nt.com/_next/image?q=70&url=%2Fphotos%2Ftank.jpg&w=3840';
   var unlockButton = document.getElementById('unlock-photo');
   var unlockStatus = document.getElementById('unlock-status');
   var photoImage = document.getElementById('meeting-photo');
+  photoImage.addEventListener('error',function(){photoImage.hidden=true;document.getElementById('photo-fallback').hidden=false;});
   // Vietnam is UTC+07:00 year-round. Use epoch milliseconds so seconds tick precisely.
   function vietnamDayMilliseconds() {
     var now = Date.now() + 7*60*60*1000;
@@ -278,7 +273,7 @@ h1{font-size:clamp(28px,7vw,40px);font-weight:650;letter-spacing:-1px;line-heigh
     document.getElementById('map-error').hidden = false;
     return;
   }
-  map = L.map('map',{scrollWheelZoom:false,doubleClickZoom:false,minZoom:13,maxZoom:17}).setView([12.23695,109.1953],15);
+  map = L.map('map',{scrollWheelZoom:false,doubleClickZoom:false,minZoom:13,maxZoom:17}).setView([12.2368777,109.1948],15);
   var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
@@ -341,9 +336,9 @@ h1{font-size:clamp(28px,7vw,40px);font-weight:650;letter-spacing:-1px;line-heigh
     if (correct) {
       var popup = document.createElement('div');
       var title = document.createElement('strong');
-      title.textContent = 'Buffet Hải Sản Mr Mộc — 30 Nguyễn Thiện Thuật';
+      title.textContent = 'MeDuZa — 157 Nguyễn Thiện Thuật';
       var message = document.createElement('p');
-      message.textContent = 'Встречаемся здесь, напротив 153 Nguyễn Thiện Thuật.';
+      message.textContent = 'Нячанг, MeDuZa — Cocktails & Cuisine';
       var next = document.createElement('button');
       next.type = 'button';
       next.className = 'primary';
@@ -353,7 +348,16 @@ h1{font-size:clamp(28px,7vw,40px);font-weight:650;letter-spacing:-1px;line-heigh
         current = 'q2';
         showScreenFromHash();
       });
-      popup.append(title,message,next);
+      var address = document.createElement('textarea');
+       address.readOnly = true; address.rows = 3;
+       address.value = "MeDuZa — Cocktails & Cuisine, 157 Nguyễn Thiện Thuật, Nha Trang, Khánh Hòa 650000, Vietnam";
+       address.setAttribute('aria-label','Адрес заведения');
+       address.style.cssText = 'display:block;width:100%;box-sizing:border-box;font:inherit;margin:8px 0;resize:none;';
+       var copy = document.createElement('button');
+       copy.type = 'button'; copy.className = 'primary'; copy.textContent = 'Скопировать адрес';
+       copy.style.marginBottom = '8px';
+       copy.addEventListener('click',async function(){try{await navigator.clipboard.writeText(address.value);copy.textContent='Адрес скопирован ✓';}catch(e){address.focus();address.select();copy.textContent='Скопируй выделенный адрес';}});
+       popup.append(title,message,address,copy,next);
       marker.bindPopup(popup);
     } else {
       marker.on('click',function () {
